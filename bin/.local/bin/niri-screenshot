@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+output_dir="$HOME/pictures/screenshots"
+output_file="screenshot_$(date +%Y-%m-%d_%H-%M-%S).png"
+output_path="$output_dir/$output_file"
+mode="${1:-area}"
+
+mkdir -p "$output_dir"
+
+case "$mode" in
+    active|window)
+        grim -g "$(slurp)" "$output_path"
+        ;;
+    output|screen)
+        grim -g "$(slurp -o)" "$output_path"
+        ;;
+    full)
+        grim "$output_path"
+        ;;
+    area)
+        grim -g "$(slurp)" "$output_path"
+        ;;
+    *)
+        echo "Usage: niri-screenshot {area|output|screen|active|window|full}" >&2
+        exit 1
+        ;;
+esac
+
+wl-copy --type image/png < "$output_path"
+
+notify-send "Screenshot" "Saved and copied to clipboard." \
+    -i "$output_path" \
+    -a "niri-screenshot" \
+    -t 5000 \
+    --action="open=Open" \
+    --action="dir=Folder" | while read -r action; do
+        case "$action" in
+            open) xdg-open "$output_path" ;;
+            dir) xdg-open "$output_dir" ;;
+        esac
+    done

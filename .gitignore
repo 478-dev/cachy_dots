@@ -1,0 +1,14 @@
+.cache/
+*.log
+
+# Keep heavy wallpapers outside the repo by default.
+wallpapers/pictures/wallpapers/*.mp4
+wallpapers/pictures/wallpapers/*.mkv
+wallpapers/pictures/wallpapers/*.webm
+wallpapers/pictures/wallpapers/*.mov
+videos/videos/wallpapers/*.mp4
+videos/videos/wallpapers/*.mkv
+videos/videos/wallpapers/*.webm
+videos/videos/wallpapers/*.mov
+!wallpapers/pictures/wallpapers/.gitkeep
+!videos/videos/wallpapers/.gitkeep

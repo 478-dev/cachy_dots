@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+tmp="${XDG_RUNTIME_DIR:-/tmp}/niri-color-picker.png"
+
+grim -g "$(slurp -p)" "$tmp"
+color="$(magick "$tmp" -format '%[pixel:p{0,0}]' txt:- | awk -F'#' 'NR==2 {print "#" substr($2, 1, 6)}')"
+rm -f "$tmp"
+
+printf '%s' "$color" | wl-copy
+notify-send "Color" "$color copied to clipboard."

@@ -1,0 +1,25 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+if [[ $# -ne 1 ]]; then
+    echo "Usage: video-wallpaper-set /path/to/video" >&2
+    exit 1
+fi
+
+file="$(readlink -f "$1")"
+if [[ ! -f "$file" ]]; then
+    echo "Not a file: $1" >&2
+    exit 1
+fi
+
+case "${file,,}" in
+    *.mp4|*.mkv|*.webm|*.mov) ;;
+    *)
+        echo "Unsupported video format: $file" >&2
+        exit 1
+        ;;
+esac
+
+mkdir -p "$HOME/videos/wallpapers"
+ln -sfn "$file" "$HOME/videos/wallpapers/.current"
+video-wallpaper-start

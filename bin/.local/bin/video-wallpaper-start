@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+wallpaper_dir="$HOME/videos/wallpapers"
+current_link="$wallpaper_dir/.current"
+
+mkdir -p "$wallpaper_dir"
+
+pick_first_video() {
+    find "$wallpaper_dir" -maxdepth 1 -type f \
+        \( -iname '*.mp4' -o -iname '*.mkv' -o -iname '*.webm' -o -iname '*.mov' \) \
+        | sort \
+        | head -n 1
+}
+
+wallpaper=""
+if [[ -L "$current_link" || -f "$current_link" ]]; then
+    wallpaper="$(readlink -f "$current_link" 2>/dev/null || true)"
+fi
+
+if [[ -z "$wallpaper" || ! -f "$wallpaper" ]]; then
+    wallpaper="$(pick_first_video)"
+    [[ -n "$wallpaper" ]] || exit 0
+    ln -sfn "$wallpaper" "$current_link"
+fi
+
+for _ in {1..30}; do
+    if qs -c noctalia-shell ipc call plugin:videowallpaper setWallpaper "$wallpaper" "" >/dev/null 2>&1; then
+        qs -c noctalia-shell ipc call plugin:videowallpaper setEnabled true >/dev/null 2>&1 || true
+        exit 0
+    fi
+    sleep 1
+done
+
+exit 0

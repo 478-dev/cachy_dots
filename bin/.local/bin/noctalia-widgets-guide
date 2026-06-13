@@ -1,0 +1,43 @@
+#!/usr/bin/env bash
+cat <<'EOF'
+Noctalia widgets to install:
+
+Required:
+  - Video Wallpaper
+  - Wallcards
+  - Clipper
+  - Keybind Cheatsheet
+  - Todo List
+  - Timer
+  - Update Count
+  - Weekly Calendar
+  - MiniMedia
+  - Audio Visualizer
+  - Catwalk
+
+Strongly recommended:
+  - World Clock
+  - Hot Corners
+  - Fancy Audiovisualizer
+
+Optional:
+  - Home Assistant
+  - Assistant Panel
+  - Notes / Notecards
+  - Scratchpad
+  - Weather
+
+Setup:
+  1. Open Noctalia Settings -> Plugins.
+  2. Install and enable the plugins above.
+  3. Open Settings -> Bar.
+  4. Add bar widgets to Left / Center / Right sections.
+  5. Put desktop widgets on the desktop only if they are useful there.
+
+Suggested layout:
+  Left:     workspaces, active window, keybind cheatsheet
+  Center:   MiniMedia / audio visualizer
+  Right:    tray, network, volume, battery, update count, timer, clock, Catwalk
+  Desktop:  Todo List, Fancy Audiovisualizer, Catwalk
+  Control:  Clipper, Timer, Home Assistant
+EOF
